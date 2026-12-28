@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kamartod GK - Exam Preparation</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6fb;color:#172033}
+header{background:#101d3b;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:24px;font-weight:bold;color:#ffca28}
+button{cursor:pointer;border:0;border-radius:9px;padding:11px 16px;font-weight:bold}
+.lang{background:#26395e;color:white}
+.hero{background:linear-gradient(120deg,#14264c,#2856a5);color:white;padding:48px 6%;text-align:center}
+.hero h1{font-size:34px;margin:0 0 12px}
+.hero p{color:#e0e9ff}
+.container{max-width:1050px;margin:auto;padding:25px 16px}
+.section-title{margin:28px 0 15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{background:white;padding:22px;border-radius:13px;box-shadow:0 3px 14px #17203312}
+.card h3{margin-top:0}
+.card button,.primary{background:#2456bb;color:white}
+.secondary{background:#e9efff;color:#214b9b}
+.card p{color:#647084;line-height:1.5}
+.note{border-left:4px solid #2456bb;margin:12px 0;padding:12px;background:white;border-radius:5px}
+#testArea{display:none;background:white;padding:22px;border-radius:13px}
+.test-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:bold}
+#timer{color:#d83232;font-size:20px}
+.option{display:block;width:100%;text-align:left;margin:10px 0;background:#f0f3fa;color:#172033}
+.option.selected{background:#dce8ff;border:2px solid #2456bb}
+#result{display:none;background:white;padding:25px;border-radius:13px;text-align:center}
+footer{text-align:center;padding:25px;color:#718096}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🔥 KAMARTOD GK</div>
+  <button class="lang" onclick="toggleLang()" id="langBtn">English</button>
+</header>
+
+<section class="hero">
+  <h1 id="heroTitle">अब तैयारी होगी दमदार!</h1>
+  <p id="heroDesc">SSC • Railway • Police Exam Preparation</p>
+  <button class="primary" onclick="showTest()">Start Free Test</button>
+</section>
+
+<main class="container">
+  <h2 class="section-title" id="examTitle">अपना Exam चुनें</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>📘 SSC Exams</h3>
+      <p>SSC CGL, CHSL, MTS और GD की तैयारी।</p>
+      <button onclick="showTest()">Start Test</button>
+    </div>
+    <div class="card">
+      <h3>🚆 Railway Exams</h3>
+      <p>RRB NTPC, Group D और अन्य परीक्षाएं।</p>
+      <button onclick="showTest()">Start Test</button>
+    </div>
+    <div class="card">
+      <h3>👮 Police Exams</h3>
+      <p>Police Constable और अन्य परीक्षाओं की तैयारी।</p>
+      <button onclick="showTest()">Start Test</button>
+    </div>
+  </div>
+
+  <h2 class="section-title">📚 Study Notes</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>General Knowledge</h3>
+      <p>इतिहास, भूगोल और भारतीय संविधान।</p>
+      <button class="secondary" onclick="showNotes()">View Notes</button>
+    </div>
+    <div class="card">
+      <h3>General Science</h3>
+      <p>Physics, Chemistry और Biology।</p>
+      <button class="secondary" onclick="showNotes()">View Notes</button>
+    </div>
+    <div class="card">
+      <h3>Reasoning</h3>
+      <p>तर्कशक्ति और महत्वपूर्ण टॉपिक्स।</p>
+      <button class="secondary" onclick="showNotes()">View Notes</button>
+    </div>
+  </div>
+
+  <div id="notes" style="display:none">
+    <h2 class="section-title">Important GK Notes</h2>
+    <div class="note"><b>भारतीय संविधान:</b> 26 जनवरी 1950 को लागू हुआ।</div>
+    <div class="note"><b>भारत की राजधानी:</b> नई दिल्ली।</div>
+    <div class="note"><b>राष्ट्रीय पशु:</b> बाघ।</div>
+    <div class="note"><b>राष्ट्रीय गान:</b> जन गण मन।</div>
+  </div>
+
+  <h2 class="section-title">📝 Online Mock Test</h2>
+  <div class="card">
+    <h3>General Knowledge Practice Test</h3>
+    <p>10 प्रश्न • 10 मिनट • सही उत्तर +1 • गलत उत्तर -0.25</p>
+    <button class="primary" onclick="showTest()">Start Test Now</button>
+  </div>
+
+  <div id="testArea">
+    <div class="test-top">
+      <span id="progress">Question 1/10</span>
+      <span id="timer">10:00</span>
+    </div>
+    <hr>
+    <h3 id="question"></h3>
+    <div id="options"></div>
+    <div style="display:flex;justify-content:space-between;margin-top:20px">
+      <button class="secondary" onclick="previousQuestion()">Previous</button>
+      <button class="primary" onclick="nextQuestion()" id="nextBtn">Next</button>
+    </div>
+  </div>
+
+  <div id="result">
+    <h2>🎉 Test Completed!</h2>
+    <h1 id="score"></h1>
+    <p id="details"></p>
+    <button class="primary" onclick="showTest()">Try Again</button>
+  </div>
+</main>
+
+<footer>© 2026 Kamartod GK | Learn • Practice • Succeed</footer>
+
+<script>
+let english=false;
+function toggleLang(){
+ english=!english;
+ document.getElementById('langBtn').innerText=english?'हिन्दी':'English';
+ document.getElementById('heroTitle').innerText=english?'Prepare Smarter, Succeed Better!':'अब तैयारी होगी दमदार!';
+ document.getElementById('heroDesc').innerText=english?'SSC • Railway • Police Exam Preparation':'SSC • Railway • Police Exam Preparation';
+ document.getElementById('examTitle').innerText=english?'Choose Your Exam':'अपना Exam चुनें';
+}
+
+const questions=[
+ {q:'भारत का संविधान कब लागू हुआ?',o:['15 अगस्त 1947','26 जनवरी 1950','2 अक्टूबर 1950','26 नवंबर 1949'],a:1},
+ {q:'भारत की राजधानी क्या है?',o:['मुंबई','कोलकाता','नई दिल्ली','चेन्नई'],a:2},
+ {q:'भारत का राष्ट्रीय पशु कौन है?',o:['शेर','बाघ','हाथी','हिरण'],a:1},
+ {q:'भारत के प्रथम राष्ट्रपति कौन थे?',o:['डॉ. राजेंद्र प्रसाद','जवाहरलाल नेहरू','डॉ. राधाकृष्णन','सरदार पटेल'],a:0},
+ {q:'पृथ्वी का प्राकृतिक उपग्रह कौन है?',o:['मंगल','सूर्य','चंद्रमा','शुक्र'],a:2},
+ {q:'ताजमहल किस शहर में स्थित है?',o:['दिल्ली','जयपुर','आगरा','लखनऊ'],a:2},
+ {q:'भारत का राष्ट्रीय गान किसने लिखा?',o:['प्रेमचंद','रवीन्द्रनाथ टैगोर','बंकिमचंद्र','महात्मा गांधी'],a:1},
+ {q:'सौरमंडल का सबसे बड़ा ग्रह कौन है?',o:['पृथ्वी','मंगल','शनि','बृहस्पति'],a:3},
+ {q:'भारत को स्वतंत्रता किस वर्ष मिली?',o:['1945','1947','1950','1952'],a:1},
+ {q:'जल का रासायनिक सूत्र क्या है?',o:['CO2','O2','H2O','NaCl'],a:2}
+];
+
+let current=0,answers=[],seconds=600,clock=null,finished=false;
+
+function showTest(){
+ document.getElementById('notes').style.display='none';
+ document.getElementById('result').style.display='none';
+ document.getElementById('testArea').style.display='block';
+ current=0;answers=Array(questions.length).fill(null);
+ seconds=600;finished=false;
+ clearInterval(clock);
+ renderQuestion();
+ clock=setInterval(()=>{
+   seconds--;
+   document.getElementById('timer').innerText=
+    Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
+   if(seconds<=0)finishTest();
+ },1000);
+ document.getElementById('testArea').scrollIntoView({behavior:'smooth'});
+}
+
+function renderQuestion(){
+ let q=questions[current];
+ document.getElementById('progress').innerText='Question '+(current+1)+'/'+questions.length;
+ document.getElementById('question').innerText=q.q;
+ let html='';
+ q.o.forEach((option,i)=>{
+ html+=`<button class="option ${answers[current]===i?'selected':''}" onclick="selectAnswer(${i})">${String.fromCharCode(65+i)}. ${option}</button>`;
+ });
+ document.getElementById('options').innerHTML=html;
+ document.getElementById('nextBtn').innerText=current===questions.length-1?'Submit Test':'Next';
+}
+function selectAnswer(i){answers[current]=i;renderQuestion();}
+function nextQuestion(){
+ if(current===questions.length-1){finishTest();return;}
+ current++;renderQuestion();
+}
+function previousQuestion(){if(current>0){current--;renderQuestion();}}
+function finishTest(){
+ if(finished)return;
+ finished=true;clearInterval(clock);
+ let correct=0,wrong=0,unanswered=0;
+ questions.forEach((q,i)=>{
+ if(answers[i]===null)unanswered++;
+ else if(answers[i]===q.a)correct++;
+ else wrong++;
+ });
+ let score=correct-wrong*0.25;
+ document.getElementById('testArea').style.display='none';
+ document.getElementById('result').style.display='block';
+ document.getElementById('score').innerText='Score: '+score.toFixed(2)+' / 10';
+ document.getElementById('details').innerText=
+ 'Correct: '+correct+' | Wrong: '+wrong+' | Unattempted: '+unanswered;
+ document.getElementById('result').scrollIntoView({behavior:'smooth'});
+}
+function showNotes(){
+ let n=document.getElementById('notes');
+ n.style.display=n.style.display==='none'?'block':'none';
+ n.scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
