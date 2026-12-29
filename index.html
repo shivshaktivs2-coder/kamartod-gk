@@ -67,6 +67,11 @@ footer{background:#102b63;color:#dce7ff;padding:32px 0 20px}.foot{display:flex;j
    <button class="subject" data-search="general science सामान्य विज्ञान" onclick="openSubject('science')"><span class="sicon">🔬</span><h3>General Science <span>सामान्य विज्ञान</span></h3><p>Science Concepts • Facts</p><small>Chapters देखें →</small></button>
   </div>
   <div class="panel" id="subjectPanel"><div class="panel-head"><div><h3 id="panelTitle">Subject</h3><p id="panelDesc" style="color:var(--muted);font-size:13px;margin:5px 0 0">Chapter चुनें</p></div><button class="close" onclick="closePanel()">बंद करें ✕</button></div><div class="chapter-list" id="chapterList"></div></div>
+  <div class="panel" id="topicPanel">
+    <div class="panel-head"><div><h3>भारतीय संविधान की विशेषताएँ</h3><p style="color:var(--muted);font-size:13px">Notes और MCQ Practice</p></div>
+    <button class="close" onclick="document.getElementById('topicPanel').classList.remove('show')">बंद करें ✕</button></div>
+    <div id="topicContent"></div>
+  </div>
  </div></section>
  <section id="tests"><div class="wrap"><div class="section-head"><div><h2>Mock Tests & Practice</h2><p>अपनी तैयारी जाँचें और कमजोर Topics पर दोबारा अभ्यास करें।</p></div></div>
   <div class="feature-grid"><div class="feature"><span class="ficon">📝</span><h3>Subject-wise Tests</h3><p>History, Geography, Polity और अन्य विषयों के अलग-अलग अभ्यास टेस्ट।</p></div><div class="feature"><span class="ficon">🎯</span><h3>Chapter-wise Practice</h3><p>हर Chapter के महत्वपूर्ण प्रश्नों का अभ्यास करने की व्यवस्था।</p></div><div class="feature"><span class="ficon">📚</span><h3>Previous Year Questions</h3><p>परीक्षा के पैटर्न को समझने के लिए PYQ सेक्शन की तैयारी।</p></div></div>
@@ -79,7 +84,7 @@ footer{background:#102b63;color:#dce7ff;padding:32px 0 20px}.foot{display:flex;j
 const data={
 history:{title:"History | इतिहास",desc:"इतिहास को कालखंड और अध्याय के अनुसार पढ़ें।",chapters:[["प्राचीन भारत","सिंधु घाटी सभ्यता","वैदिक काल","महाजनपद और बौद्ध धर्म","मौर्य एवं गुप्त साम्राज्य"],["मध्यकालीन भारत","दिल्ली सल्तनत","मुगल साम्राज्य","भक्ति और सूफी आंदोलन"],["आधुनिक भारत","यूरोपीय कंपनियों का आगमन","1857 का विद्रोह","सामाजिक-धार्मिक सुधार आंदोलन","भारतीय राष्ट्रीय आंदोलन"],["स्वतंत्रता के बाद","संविधान निर्माण","रियासतों का एकीकरण"]]},
 geography:{title:"Geography | भूगोल",desc:"भारत, विश्व और भौतिक भूगोल।",chapters:[["भौतिक भूगोल","पृथ्वी की संरचना","अक्षांश और देशांतर","पर्वत, पठार और मैदान"],["भारत का भूगोल","भारत की नदियाँ","जलवायु और मानसून","मिट्टी और कृषि","खनिज संसाधन"],["विश्व भूगोल","महाद्वीप और महासागर","प्रमुख देश और राजधानियाँ","विश्व की प्रमुख नदियाँ"]]},
-polity:{title:"Polity | भारतीय राजव्यवस्था",desc:"भारतीय संविधान और शासन व्यवस्था।",chapters:[["भारतीय संविधान","संविधान सभा","प्रस्तावना","मौलिक अधिकार","मौलिक कर्तव्य","राज्य के नीति निदेशक तत्व"],["शासन व्यवस्था","राष्ट्रपति और उपराष्ट्रपति","प्रधानमंत्री और मंत्रिपरिषद","संसद","सर्वोच्च न्यायालय"],["संवैधानिक संस्थाएँ","निर्वाचन आयोग","CAG","वित्त आयोग"]]},
+polity:{title:"Polity | भारतीय राजव्यवस्था",desc:"भारतीय संविधान और शासन व्यवस्था।",chapters:[["भारतीय संविधान","भारतीय संविधान की विशेषताएँ","संविधान सभा","प्रस्तावना","मौलिक अधिकार","मौलिक कर्तव्य","राज्य के नीति निदेशक तत्व"],["शासन व्यवस्था","राष्ट्रपति और उपराष्ट्रपति","प्रधानमंत्री और मंत्रिपरिषद","संसद","सर्वोच्च न्यायालय"],["संवैधानिक संस्थाएँ","निर्वाचन आयोग","CAG","वित्त आयोग"]]},
 economics:{title:"Economics | अर्थव्यवस्था",desc:"भारतीय अर्थव्यवस्था के मूल सिद्धांत।",chapters:[["अर्थव्यवस्था की मूल बातें","राष्ट्रीय आय","GDP और GNP","मुद्रास्फीति"],["बैंकिंग","RBI","बैंकों के प्रकार","मौद्रिक नीति"],["सरकारी वित्त","केंद्रीय बजट","कर व्यवस्था","योजनाएँ"]]},
 physics:{title:"Physics | भौतिक विज्ञान",desc:"भौतिकी के महत्वपूर्ण सिद्धांत।",chapters:[["यांत्रिकी","मापन और मात्रक","गति","बल और न्यूटन के नियम","कार्य, ऊर्जा और शक्ति"],["ऊष्मा और तरंगें","ताप और ऊष्मा","ध्वनि","प्रकाश"],["विद्युत और चुंबकत्व","विद्युत धारा","चुंबकत्व"]]},
 chemistry:{title:"Chemistry | रसायन विज्ञान",desc:"तत्व, यौगिक और रासायनिक अभिक्रियाएँ।",chapters:[["रसायन की मूल बातें","परमाणु और अणु","तत्व, यौगिक और मिश्रण","आवर्त सारणी"],["रासायनिक अभिक्रियाएँ","अम्ल, क्षार और लवण","धातु और अधातु"],["दैनिक जीवन में रसायन","ईंधन","पॉलिमर","खाद्य रसायन"]]},
@@ -92,7 +97,69 @@ science:{title:"General Science | सामान्य विज्ञान",d
 };
 function openSubject(key){const d=data[key];if(!d)return;document.getElementById("panelTitle").textContent=d.title;document.getElementById("panelDesc").textContent=d.desc;document.getElementById("chapterList").innerHTML=d.chapters.map((c,i)=>`<details class="chapter"><summary>${i+1}. ${c[0]}</summary><div class="topics">${c.slice(1).map(t=>`• <a href="#" onclick="topicNotice(event,'${t.replace(/'/g,"\\'")}')">${t}</a><br>`).join("")}</div></details>`).join("");const p=document.getElementById("subjectPanel");p.classList.add("show");p.scrollIntoView({behavior:"smooth",block:"nearest"})}
 function closePanel(){document.getElementById("subjectPanel").classList.remove("show")}
-function topicNotice(e,t){e.preventDefault();alert("“"+t+"” के Notes और Practice Questions इस अगले चरण में जोड़े जाएँगे। अभी यह Topic सूची का नमूना है।")}
+function topicNotice(e,t){
+ e.preventDefault();
+ if(t==="भारतीय संविधान की विशेषताएँ"){
+  const p=document.getElementById("topicPanel");
+  document.getElementById("topicContent").innerHTML=polityNotes()+`<hr style="border:0;border-top:1px solid var(--line);margin:25px 0"><h2 style="color:var(--blue)">MCQ Practice — 20 Questions</h2><p style="color:var(--muted)">हर प्रश्न का एक सही उत्तर चुनें। उत्तर चुनने पर Explanation दिखेगा।</p>`+polityQuestions.map((q,i)=>`<div style="border:1px solid var(--line);border-radius:12px;padding:15px;margin:13px 0"><b>Q${i+1}. ${q.q}</b><div style="display:grid;gap:8px;margin-top:12px">${q.o.map((op,j)=>`<button type="button" onclick="checkPolity(${i},${j})" style="text-align:left;background:#f6f8fd;border:1px solid #dce5f3;border-radius:9px;padding:10px;color:var(--ink)">${String.fromCharCode(65+j)}. ${op}</button>`).join("")}</div><div id="pans${i}" style="margin-top:10px;font-size:13px"></div></div>`).join("");
+  p.classList.add("show");p.scrollIntoView({behavior:"smooth",block:"start"});
+ }else{alert("इस Topic के Notes अगले चरण में जोड़े जाएँगे।")}
+}
+function polityNotes(){return `
+<h3 style="margin-top:22px;color:var(--blue)">1. संविधान का अर्थ (Meaning of Constitution)</h3>
+<p>संविधान (Constitution) किसी देश का मूल कानून (Basic Law) होता है। इसमें सरकार के काम करने के नियम, सरकार की शक्तियाँ और नागरिकों के अधिकार दिए जाते हैं।</p>
+<h3 style="color:var(--blue)">2. लिखित और अलिखित संविधान</h3>
+<p><b>लिखित संविधान (Written Constitution):</b> जिसके मुख्य नियम एक लिखित दस्तावेज में व्यवस्थित होते हैं। भारत और अमेरिका इसके उदाहरण हैं।</p>
+<p><b>अलिखित / असंहिताबद्ध संविधान (Unwritten / Uncodified Constitution):</b> जहाँ संविधान के नियम एक ही दस्तावेज में नहीं होते। ब्रिटेन इसका उदाहरण है। ब्रिटेन के भी कई लिखित कानून हैं।</p>
+<h3 style="color:var(--blue)">3. एकात्मक शासन (Unitary Government)</h3>
+<p>इस व्यवस्था में मुख्य शक्ति केंद्र सरकार के पास होती है। स्थानीय या क्षेत्रीय सरकारें केंद्र के अधीन काम करती हैं।</p>
+<h3 style="color:var(--blue)">4. संघीय शासन (Federal Government)</h3>
+<p>इस व्यवस्था में शक्तियाँ केंद्र और राज्यों के बीच बाँटी जाती हैं। दोनों अपने तय क्षेत्र में काम करते हैं। भारत और अमेरिका संघीय व्यवस्था के उदाहरण हैं।</p>
+<h3 style="color:var(--blue)">5. अर्ध-संघीय व्यवस्था (Quasi-Federal)</h3>
+<p>इसका अर्थ है कि व्यवस्था में संघीय और एकात्मक दोनों प्रकार की विशेषताएँ मिलती हैं। भारत में संघीय व्यवस्था है, लेकिन कुछ परिस्थितियों में केंद्र अधिक शक्तिशाली होता है।</p>
+<ul><li>K. C. Wheare — Quasi-Federal.</li><li>Granville Austin — Cooperative Federalism.</li><li>Ivor Jennings — Union with a centralising tendency.</li></ul>
+<h3 style="color:var(--blue)">6. Confederation, Federation और Union</h3>
+<p><b>Confederation (परिसंघ):</b> स्वतंत्र राज्यों का ऐसा समूह जिसमें सदस्य राज्यों के पास अधिक शक्ति रहती है।</p>
+<p><b>Federation (संघीय व्यवस्था):</b> केंद्र और राज्यों के बीच संविधान द्वारा शक्तियों का बँटवारा होता है। अमेरिका इसका उदाहरण है।</p>
+<p><b>Union (संघ):</b> भारत को अनुच्छेद 1 में राज्यों का संघ कहा गया है।</p>
+<h3 style="color:var(--blue)">7. अमेरिका और USSR से जुड़े तथ्य</h3>
+<ul><li>अमेरिका की स्वतंत्रता की घोषणा — 4 जुलाई 1776.</li><li>अमेरिकी संविधान तैयार — 1787; लागू — 1789.</li><li>Articles of Confederation — 1777 में स्वीकार; 1781 में प्रभावी हुए।</li><li>USSR का गठन — 1922; विघटन — 1991.</li></ul>
+<h3 style="color:var(--blue)">8. भारत में संवैधानिक विकास</h3>
+<ul><li><b>1773 — Regulating Act:</b> ईस्ट इंडिया कंपनी के शासन पर ब्रिटिश संसद का नियंत्रण बढ़ा।</li><li><b>1857 — विद्रोह:</b> ब्रिटिश शासन के खिलाफ बड़ा विद्रोह हुआ।</li><li><b>1858 — Government of India Act:</b> भारत का शासन ब्रिटिश क्राउन के हाथ में चला गया।</li><li><b>1935 — Government of India Act:</b> इस अधिनियम ने भारतीय संविधान की कई व्यवस्थाओं को प्रभावित किया।</li></ul>
+<h3 style="color:var(--blue)">9. शासन व्यवस्था के प्रकार</h3>
+<p><b>संसदीय व्यवस्था (Parliamentary System):</b> इसमें प्रधानमंत्री और मंत्रिपरिषद वास्तविक कार्यपालिका होते हैं। भारत और ब्रिटेन इसके उदाहरण हैं।</p>
+<p><b>अध्यक्षात्मक व्यवस्था (Presidential System):</b> इसमें राष्ट्रपति सरकार का प्रमुख होता है। अमेरिका इसका उदाहरण है।</p>
+<p><b>अर्ध-अध्यक्षात्मक व्यवस्था (Semi-Presidential System):</b> इसमें राष्ट्रपति और प्रधानमंत्री दोनों की भूमिका होती है। फ्रांस इसका उदाहरण है।</p>
+<h3 style="color:var(--blue)">10. संविधान का वर्गीकरण (Classification)</h3>
+<ul><li>उत्पत्ति के आधार पर (Origin).</li><li>शासन व्यवस्था के आधार पर (Form of Government).</li><li>संशोधन की प्रक्रिया के आधार पर (Amendment).</li><li>संघीय या एकात्मक व्यवस्था के आधार पर (Federal / Unitary).</li><li>लिखित या असंहिताबद्ध होने के आधार पर (Codified / Uncodified).</li></ul>
+<h3 style="color:var(--blue)">11. भारतीय संविधान से जुड़े महत्वपूर्ण व्यक्ति</h3>
+<ul><li>डॉ. भीमराव अंबेडकर — प्रारूप समिति (Drafting Committee) के अध्यक्ष।</li><li>प्रेम बिहारी नारायण रायजादा — अंग्रेजी हस्तलिखित प्रति के लेखक।</li><li>वसंत कृष्ण वैद्य — हिंदी हस्तलिखित प्रति के लेखक।</li><li>नंदलाल बोस और उनकी टीम — मूल प्रति के चित्रों और सजावट में योगदान।</li></ul>
+<h3 style="color:var(--blue)">12. जरूरी बातें (Important Points)</h3>
+<ul><li>अनुच्छेद 1 — भारत अर्थात् इंडिया, राज्यों का संघ है।</li><li>अनुच्छेद 248 — अवशिष्ट शक्तियाँ संसद के पास हैं।</li><li>सातवीं अनुसूची — संघ सूची, राज्य सूची और समवर्ती सूची।</li><li>भारत में संघीय और एकात्मक, दोनों प्रकार की विशेषताएँ मिलती हैं।</li></ul>
+<p style="background:#eaf1ff;padding:12px;border-radius:10px;color:#1746a2"><b>Exam Tip:</b> K. C. Wheare, Granville Austin और Ivor Jennings के विचारों को अलग-अलग याद रखें।</p>`}
+const polityQuestions=[
+{q:"भारतीय संविधान को किस प्रकार का संविधान माना जाता है?",o:["पूर्णतः अलिखित","लिखित संविधान","केवल परंपराओं पर आधारित","इनमें से कोई नहीं"],a:1,e:"भारत का संविधान लिखित (Written) संविधान है।"},
+{q:"संघीय शासन व्यवस्था (Federal System) में सत्ता का बँटवारा किनके बीच होता है?",o:["केवल राष्ट्रपति और प्रधानमंत्री","केंद्र और राज्यों","केवल न्यायपालिका","केवल संसद"],a:1,e:"संघीय व्यवस्था में सत्ता केंद्र और राज्यों के बीच बाँटी जाती है।"},
+{q:"भारतीय संविधान की संघीय व्यवस्था में किस देश के संविधान का प्रभाव माना जाता है?",o:["कनाडा","जापान","फ्रांस","जर्मनी"],a:0,e:"भारत की संघीय व्यवस्था में कनाडा से मजबूत केंद्र वाली व्यवस्था का प्रभाव लिया गया।"},
+{q:"K. C. Wheare ने भारतीय संविधान को किस रूप में बताया था?",o:["पूर्ण संघीय","अर्ध-संघीय (Quasi-Federal)","पूर्ण एकात्मक","अलिखित"],a:1,e:"K. C. Wheare ने भारतीय व्यवस्था को Quasi-Federal कहा था।"},
+{q:"Granville Austin ने भारतीय संघवाद को किस नाम से समझाया?",o:["सहकारी संघवाद","एकात्मक शासन","अध्यक्षात्मक शासन","परिसंघ"],a:0,e:"Granville Austin ने भारतीय संघवाद को Cooperative Federalism कहा।"},
+{q:"Ivor Jennings ने भारतीय व्यवस्था को किस रूप में बताया?",o:["केंद्र-विहीन संघ","केंद्रीकरण वाला संघ","पूर्ण एकात्मक","राजतंत्र"],a:1,e:"Ivor Jennings ने इसे Union with a centralising tendency कहा।"},
+{q:"भारत को संविधान के अनुच्छेद 1 में क्या कहा गया है?",o:["राज्यों का परिसंघ","राज्यों का संघ","एकात्मक राज्य","राज्यों का समूह"],a:1,e:"अनुच्छेद 1 में भारत को Union of States कहा गया है।"},
+{q:"अमेरिका की स्वतंत्रता की घोषणा कब हुई थी?",o:["15 अगस्त 1947","4 जुलाई 1776","26 जनवरी 1950","14 जुलाई 1789"],a:1,e:"अमेरिका की स्वतंत्रता की घोषणा 4 जुलाई 1776 को हुई थी।"},
+{q:"अमेरिकी संविधान कब बनाया गया था?",o:["1776","1787","1858","1935"],a:1,e:"अमेरिकी संविधान 1787 में तैयार हुआ और 1789 में लागू हुआ।"},
+{q:"Articles of Confederation किस देश के इतिहास से संबंधित हैं?",o:["भारत","अमेरिका","ब्रिटेन","कनाडा"],a:1,e:"Articles of Confederation अमेरिका के शुरुआती शासन से संबंधित थे।"},
+{q:"सोवियत संघ (USSR) का गठन किस वर्ष हुआ?",o:["1919","1922","1945","1991"],a:1,e:"USSR का गठन 1922 में हुआ और विघटन 1991 में हुआ।"},
+{q:"भारत में ईस्ट इंडिया कंपनी के शासन पर ब्रिटिश संसद का महत्वपूर्ण शुरुआती नियंत्रण किस अधिनियम से आया?",o:["रेगुलेटिंग एक्ट 1773","भारत सरकार अधिनियम 1935","भारतीय स्वतंत्रता अधिनियम 1947","चार्टर एक्ट 1853"],a:0,e:"Regulating Act 1773 ने कंपनी के शासन पर ब्रिटिश संसद का नियंत्रण बढ़ाया।"},
+{q:"भारत का शासन ब्रिटिश क्राउन ने किस वर्ष अपने हाथ में लिया?",o:["1773","1858","1909","1935"],a:1,e:"1858 के अधिनियम से भारत का शासन ब्रिटिश क्राउन के हाथ में चला गया।"},
+{q:"भारत के संविधान के विकास में किस अधिनियम का विशेष महत्व है?",o:["भारत सरकार अधिनियम 1935","रेगुलेटिंग एक्ट 1773 בלבד","भारतीय परिषद अधिनियम 1861 בלבד","इनमें से कोई नहीं"],a:0,e:"Government of India Act 1935 ने भारतीय संविधान की कई व्यवस्थाओं को प्रभावित किया।"},
+{q:"संसदीय शासन व्यवस्था में वास्तविक कार्यपालिका का नेतृत्व कौन करता है?",o:["राष्ट्रपति","प्रधानमंत्री","मुख्य न्यायाधीश","राज्यपाल"],a:1,e:"संसदीय व्यवस्था में प्रधानमंत्री और मंत्रिपरिषद वास्तविक कार्यपालिका होते हैं।"},
+{q:"अध्यक्षात्मक शासन व्यवस्था (Presidential System) का प्रमुख उदाहरण कौन-सा है?",o:["भारत","ब्रिटेन","अमेरिका","नेपाल"],a:2,e:"अमेरिका में Presidential System है।"},
+{q:"भारतीय संविधान की अंग्रेजी हस्तलिखित प्रति किसने लिखी थी?",o:["नंदलाल बोस","प्रेम बिहारी नारायण रायजादा","डॉ. राजेंद्र प्रसाद","बी. एन. राव"],a:1,e:"अंग्रेजी हस्तलिखित प्रति Prem Behari Narain Raizada ने लिखी थी।"},
+{q:"भारतीय संविधान की हिंदी हस्तलिखित प्रति किसने लिखी थी?",o:["वसंत कृष्ण वैद्य","प्रेम बिहारी नारायण रायजादा","डॉ. अंबेडकर","जवाहरलाल नेहरू"],a:0,e:"हिंदी हस्तलिखित प्रति Vasant Krishan Vaidya ने लिखी थी।"},
+{q:"संविधान की मूल प्रति के चित्रों और सजावट से कौन जुड़े थे?",o:["नंदलाल बोस और उनके कलाकार","केवल डॉ. अंबेडकर","केवल प्रेम बिहारी","केवल संविधान सभा अध्यक्ष"],a:0,e:"नंदलाल बोस और उनकी टीम ने संविधान की मूल प्रति को चित्रों से सजाने में योगदान दिया।"},
+{q:"भारतीय संविधान में अवशिष्ट शक्तियाँ (Residuary Powers) किसके पास हैं?",o:["राज्य सरकार","संसद","ग्राम पंचायत","उच्च न्यायालय"],a:1,e:"अनुच्छेद 248 के अनुसार अवशिष्ट विधायी शक्तियाँ संसद के पास हैं।"}
+];
+function checkPolity(qi,oi){const q=polityQuestions[qi],box=document.getElementById("pans"+qi);if(box.dataset.done==="yes")return;box.dataset.done="yes";box.innerHTML=oi===q.a?'<b style="color:#16834b">✓ सही उत्तर!</b><br>'+q.e:'<b style="color:#dc2626">✗ गलत उत्तर। सही उत्तर: '+q.o[q.a]+'</b><br>'+q.e}
 function searchSubjects(){const q=document.getElementById("searchInput").value.trim().toLowerCase();let count=0;document.querySelectorAll(".subject").forEach(el=>{const hit=!q||el.dataset.search.toLowerCase().includes(q)||el.innerText.toLowerCase().includes(q);el.style.display=hit?"block":"none";if(hit)count++});if(!count)alert("यह Subject अभी नहीं मिला। दूसरा शब्द खोजें।");document.getElementById("subjects").scrollIntoView({behavior:"smooth"})}
 document.getElementById("langBtn").addEventListener("click",()=>{const en=document.documentElement.lang!=="en";document.documentElement.lang=en?"en":"hi";document.querySelectorAll("[data-hi]").forEach(el=>el.textContent=en?el.dataset.en:el.dataset.hi);document.getElementById("langBtn").textContent=en?"EN / हिंदी":"हिंदी / EN";document.querySelector(".hero h1").innerHTML=en?'Prepare Smart.<br><span>Achieve More.</span>':'तैयारी ऐसी,<br><span>सफलता पक्की।</span>';document.querySelector(".hero p").textContent=en?"Prepare for SSC, Railway, Police and other competitive exams in one place. Learn, practice and improve your preparation.":"SSC, Railway, Police और अन्य प्रतियोगी परीक्षाओं की तैयारी अब एक ही जगह। पढ़ें, अभ्यास करें और अपनी तैयारी को बेहतर बनाएँ।";});
 </script>
